@@ -4,7 +4,7 @@ This code simulates hemodynamics in the portal vein networks of healthy and EHPS
 
 A more detailed description of the methods, including parameter values and sources, can be found there. 
 
-# 🏁 How to run 
+# 🏁 🏃‍♀️ How to run 
 
 This model uses a combination of MATLAB, C++, and Fortran code. The MATLAB interface calls all instances of C++ and Fortran code, but both must be installed on your local computer to run the code. To run in MATLAB:
 
