@@ -2,7 +2,7 @@
 This code simulates hemodynamics in the portal vein networks of healthy and EHPSS dogs. It is equipped to simulate shunt closure and simultaneously grow the portal network is blood flow is redirected through the liver. It was used to produce the results found in:
 
 
-A more detailed description of the methods, including parameter values and sources, can be found there. 
+A more detailed description of the methods, including parameter values and references, can be found there. 
 
 # 🏁 🏃‍♀️ How to run 
 
