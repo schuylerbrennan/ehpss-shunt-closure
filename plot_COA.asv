@@ -1,0 +1,119 @@
+%% Plot the results at beginning and end of each vessel
+
+s1    = strcat('FluidInput_','COA','.mat');
+load(s1);
+Dataout = data;
+arg = 1003;
+filename = strcat('output_', num2str(arg), '.2d');
+
+fin = [1003];
+rin = [0.35];
+for i = 1
+    s = strcat('output_',num2str(fin(i)),'.2d');
+    data = load(s);
+
+   % Vessel lengths
+    L    = round(data.lengths,1)';
+    NVes = length(L);
+    Rin  = round(data.rin,2)';
+    plot_pts      = 256;
+    t             = linspace(0,0.6,plot_pts+1);
+
+   % Calls gnuplot extract outputs from the file outdat
+   [~,~,p,q,a,c] = gnuplot(data);
+   %  Ascending aorta middle 
+    iAAO  = NVes + data.AAoID+1;
+    % Brachiocephalic artery
+    iBS   = NVes + data.BrachID+1; 
+    % Left carotid artery
+    iLCA  = NVes + data.CarotidID+1;
+    % Left subclavian artery
+    iLSC  = NVes + data.SubclavID+1;
+    % Desending aorta 
+    iDAO  = 2*NVes + data.DescAoID+1; % why I use here 2*NVes???
+
+   p7b = [p(:,7)' p(1,7)]';
+   a7b = [a(:,7)' a(1,7)]';
+   q7b = [q(:,7)' q(1,7)]';
+
+   p7m = [p(:,24)'  p(1,24)]';
+   a7m = [a(:,24)'  a(1,24)]';
+   q7m = [q(:,24)'  q(1,24)]';
+    
+   pulsep(i) = max(p7m) - min(p7m);
+   sysp(i)   = max(p7m);
+   diap(i)   = min(p7m);
+   meanp(i)  = mean(p7m);
+   pulsef(i) = max(q7m) - min(q7m);
+   sysf(i)   = max(q7m);
+   diaf(i)   = min(q7m);
+   meanq(i)  = mean(q7m);
+    
+   pulsea(i) = max(a7m) - min(a7m);
+   sysa(i)   = max(a7m);
+   diaa(i)   = min(a7m);
+   meana(i)  = mean(a7m);
+
+   p7e = [p(:,41)'  p(1,41)]';
+   a7e = [a(:,41)'  a(1,41)]'; 
+   q7e = [q(:,41)'  q(1,41)]';
+
+   figure(1); hold on;
+   subplot(2,2,1); hold on;
+   plot(t,p7m,'linewidth',3);
+   set(gca,'fontsize',24);
+   set(gcf,'color',[1 1 1]);
+   ylabel("p (mmHg)");
+   xlabel("time (s)");
+   grid on;
+   subplot(2,2,2); hold on;
+   plot(t,a7m,'linewidth',3);
+   set(gca,'fontsize',24);
+   xlabel("time (s)");
+   ylabel("A (cm^2)");
+   grid on;
+   subplot(2,2,3); hold on;
+   plot(a7m,p7m,'linewidth',3);
+   set(gca,'fontsize',24);
+   xlabel("A (cm^2)");
+   ylabel("p (mmHg)");
+   xlim([0.82 1.03])
+   grid on;
+   legend('0.35','0.4','0.5','0.6','0.7','0.8','0.9','0.98');
+   
+   clear p q a c p7m s;
+
+end
+
+subplot(2,2,4)
+plot(rin, pulsep,'*-','linewidth',3);
+ylabel('pp')
+xlabel('rin (cm)')
+set(gca,'fontsize',24);
+xlim([0.35 1])
+grid on;
+
+print -depsc2 AorticCoarctationControl;
+
+s = strcat('pu_ALL_control_AC35.2d');
+data = load(s);
+[~,~,p,q,a,c] = gnuplot(data);
+plot_pts  = 256;
+tACnarrow = linspace(0,0.6,plot_pts+1);
+p7mACnarrow = [p(:,24)'  p(1,24)]';
+a7mACnarrow = [a(:,24)'  a(1,24)]';
+q7mACnarrow = [q(:,24)'  q(1,24)]';
+
+s = strcat('pu_ALL_control_AC10.2d');
+data = load(s);
+[~,~,p,q,a,c] = gnuplot(data);
+plot_pts  = 256;
+tACwide = linspace(0,0.6,plot_pts+1);
+p7mACwide = [p(:,24)'  p(1,24)]';
+a7mACwide = [a(:,24)'  a(1,24)]';   
+q7mACwide = [q(:,24)'  q(1,24)]';
+
+save ACsims.mat tACnarrow p7mACnarrow a7mACnarrow q7mACnarrow ...
+                tACwide   p7mACwide a7mACwide q7mACwide;
+    
+ 
